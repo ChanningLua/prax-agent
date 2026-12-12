@@ -6,7 +6,9 @@
 
 本页以 `main` 分支的源码为准。请按需要选择下面的安装和使用步骤；实际运行任务、修改业务代码或开启定时任务，都需要另行确认，不能从安装操作中推定已获授权。
 
-## 1. 从源码安装
+## Step 1 · 安装 Prax
+
+### 从源码安装
 
 需要 Python 3.10 或更高版本。Prax 的仓库任务运行框架（Repository Harness）支持 macOS 和 Linux。这种安装方式不需要 Node.js，但 Claude、Codex 或项目测试工具可能有各自的依赖。
 
@@ -25,9 +27,26 @@ python3 -m venv .venv
 
 源码目录里的 `.venv` 用于直接使用或开发 Prax；业务仓库里的 `.prax/venv` 则用于该项目的集成。它们是两个独立环境。下文的 `/absolute/path/to/prax-agent` 和 `/path/to/your-project` 都需要替换成你电脑上的实际路径。
 
-也可按[中文介绍中的 npm 安装步骤](../README.zh-CN.md#通过-npm-安装)安装指定版本。npm 启动器使用当前 Python 环境，需单独安装包中 `requirements.txt` 列出的依赖。体验 `main` 上尚未发布的功能时，请从源码安装。
+### 从 npm 安装
 
-## 2. 选择你的使用方式
+已安装 Node.js 和 Python 3.10+ 时，也可以在一个空目录中安装指定版本。npm 启动器使用当前激活的 Python 环境。
+
+```bash
+npm install -g praxagent@1.0.0
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r "$(npm root -g)/praxagent/requirements.txt"
+prax --version
+prax shift --help
+```
+
+| 症状 | 检查方法 |
+| --- | --- |
+| 找不到 `prax` 或显示旧版本 | 运行 `command -v prax`，检查全局 npm 的 bin 目录和当前虚拟环境的先后顺序。 |
+| 启动器提示缺少依赖 | 激活安装依赖时的虚拟环境，在同一终端重试。 |
+| Linux 系统 cron 无法导入 Prax | crontab 直接调用 Python。请使用上面的源码安装方式，再用该环境生成调度配置。 |
+
+## Step 2 · 选择你的使用方式
 
 | 目标 | 需要准备 | 下一步 |
 |---|---|---|
@@ -58,13 +77,26 @@ default_model: your-model-id
 
 将 `your-model-id` 换成服务实际支持的模型标识，并根据接口协议将 `format` 设为 `openai` 或 `anthropic`。环境变量名需要与上面的 YAML 配置一致。请通过安全的凭证管理方式向当前进程提供服务地址和密钥；不要把真实密钥写进文档、命令历史或 Git，也不要用 `echo` 打印密钥来排查问题。
 
-进入目标项目目录后，用源码虚拟环境中 Prax 程序的完整路径检查配置：
+若使用服务商模板，`api_key_env` 可以按模板指向 `ZHIPU_API_KEY`、`ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`。只需配置实际使用的服务。**不要 commit `.prax/.env`**，请确认 Git 已忽略本地凭证文件。
+
+### Step 3 · 检查模型配置
+
+进入目标项目目录后，用源码虚拟环境中 Prax 程序的完整路径检查配置。使用 npm 时，在以下命令中把程序路径换成 `prax`。
 
 ```bash
 /absolute/path/to/prax-agent/.venv/bin/prax providers
 ```
 
-`available` 只表示程序能读取所需凭证，不代表服务器能够连接、账户额度充足或模型调用一定成功。确认可以调用所选模型后，先试一个只分析、不修改文件的请求：
+`available` 只表示程序能读取所需凭证，不代表服务器能够连接、账户额度充足或模型调用一定成功。
+
+| 症状 | 排查步骤 |
+| --- | --- |
+| 列表中没有所选模型 | 检查目标项目的 `.prax/models.yaml` 和模型标识。 |
+| 模型不可用 | 核对 `api_key_env` 与当前终端设置的变量名。不要输出密钥值。 |
+
+### Step 4 · 发送第一次只读请求
+
+确认可以调用所选模型后，先试一个只分析、不修改文件的请求。
 
 ```bash
 /absolute/path/to/prax-agent/.venv/bin/prax prompt \
@@ -72,7 +104,7 @@ default_model: your-model-id
   --permission-mode read-only
 ```
 
-这里的只读模式限制的是 Agent 使用工具的权限，并不代表整个进程完全不写磁盘：Prax 仍可能保存会话和运行状态。普通 `prompt` 请求也不会自动获得仓库任务框架的任务冻结和保护机制。
+成功后应该看到针对当前项目 README 的改进建议。这里的只读模式限制的是 Agent 使用工具的权限，并不代表整个进程完全不写磁盘：Prax 仍可能保存会话和运行状态。普通 `prompt` 请求也不会自动获得仓库任务框架的任务冻结和保护机制。
 
 要连续对话，可以使用 `prax repl`。下文有些示例会简写为 `prax`；使用前请确认这个命令来自你选定的虚拟环境，避免误用旧的全局版本。
 
@@ -156,5 +188,6 @@ Claude 的 `doctor` 会更新安装状态和历史记录，也可能初始化记
 
 - 编码托管：[Prax Shift](prax-shift-spec.md)。
 - 只测不修：[一次性验证](verification-tasks.md)。
+- 入门教程：[支持反馈摘要](tutorials/support-digest.md)、[AI 新闻日报](tutorials/ai-news-daily.md)。
 - 内容工作：[文章流水线](recipes/article-batch.md)、[热点文章](recipes/hotspot-article.md)。
 - 提供反馈：[GitHub Issues](https://github.com/ChanningLua/prax-agent/issues)。请说明 Prax 版本、使用方式、涉及的范围、具体错误，以及哪些步骤尚未执行。提交前去除敏感信息，不要上传凭证。
