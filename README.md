@@ -63,6 +63,22 @@ python3 -m venv .venv
 
 The last two commands check the CLI without a model request, test run, worker, or scheduler. They do not prove a project is ready for execution.
 
+### Install the npm launcher
+
+On macOS or Linux with Node.js and Python 3.10+, run the following in a fresh directory.
+The launcher ships the Prax code. Activate the Python environment whenever you use it.
+
+```bash
+npm install -g praxagent@1.0.0
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r "$(npm root -g)/praxagent/requirements.txt"
+prax --version
+prax shift --help
+```
+
+For Linux system cron, use the source installation above. The generated crontab uses Python directly, outside the npm launcher. Scheduled Shift jobs need a task file. See the [Shift guide](docs/prax-shift-spec.md) for limits and migration.
+
 ### Choose your entry point
 
 - **Use Prax as an agent:** configure a model endpoint and credentials, then use `prax prompt` or `prax repl`. See [native setup](docs/getting-started.md#native-runtime).

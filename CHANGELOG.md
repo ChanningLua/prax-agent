@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-12
+
+### Added
+- Prax Shift can plan, run, pause, inspect and resume bounded repository work
+  with Claude or Codex. An independent verifier checks the result against a
+  fixed task, repository scope and cumulative budget.
+- A one-shot verification mode records evidence from existing project tests.
+- Project-scoped Codex integration, content workflows and a
+  [7×24 scheduling guide](docs/7x24-harness-architecture-evolution.md).
+
+### Migration
+- Scheduled Shift jobs now require a task file. Recreate legacy prompt-only
+  Shift jobs with `--task` after reviewing the [migration notes](docs/prax-shift-spec.md).
+  A scheduled wake-up preserves pauses and remaining budget.
+- The npm launcher matches Python runtime 1.0.0 and requires Python 3.10+
+  with the [runtime dependencies](requirements.txt) installed separately.
+
 ## [0.6.0] - 2026-06-01
 
 ### Added

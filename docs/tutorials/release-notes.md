@@ -58,7 +58,7 @@ prax prompt --permission-mode danger-full-access \
 
 **为什么要 `danger-full-access`**：这个 skill 要跑 `git log v0.3.2..HEAD --format=...` 拿每条 commit 的完整 body（里面的 `#NN` issue 引用要保留到 CHANGELOG）。`git log` 走 Bash 工具，默认 `workspace-write` 模式拦掉 Bash。不给这个权限，skill 只能拿到 commit subject，拿不到 body，生成的 CHANGELOG 会漏掉 issue 引用。
 
-**会流式输出**一段 markdown。具体措辞取决于你的 commit 历史和模型。下面是 [`examples/release-notes-demo`](../../examples/release-notes-demo/) 真跑一次得到的产出（12 条 demo commit，`gpt-5.4` 模型），**全 7 条硬契约 PASS**：
+**会流式输出**一段 markdown。具体措辞取决于你的 commit 历史和模型。下面是 [`examples/release-notes-demo`](https://github.com/ChanningLua/prax-agent/tree/main/examples/release-notes-demo) 真跑一次得到的产出（12 条 demo commit，`gpt-5.4` 模型），**全 7 条硬契约 PASS**：
 
 ```markdown
 ## [0.2.0] - 2026-04-22
@@ -83,7 +83,7 @@ prax prompt --permission-mode danger-full-access \
 - setup: added setup guide.
 ```
 
-注意 `chore: bump version to 0.2.0-dev`、`test:` 和 `ci:` 提交**被正确跳过**；`BREAKING CHANGE:` 被置顶；所有 5 条 `#NN` 引用都保留在对应 bullet 末尾。想自己复现这份输出，见 [`examples/release-notes-demo/README.md`](../../examples/release-notes-demo/README.md)。
+注意 `chore: bump version to 0.2.0-dev`、`test:` 和 `ci:` 提交**被正确跳过**；`BREAKING CHANGE:` 被置顶；所有 5 条 `#NN` 引用都保留在对应 bullet 末尾。想自己复现这份输出，见 [`examples/release-notes-demo/README.md`](https://github.com/ChanningLua/prax-agent/blob/main/examples/release-notes-demo/README.md)。
 
 **满意？→ Phase 2（真落盘）**
 **不满意？** 再跑一次，加更具体的指令：

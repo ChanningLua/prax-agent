@@ -97,6 +97,8 @@ Status 只读保存结果，读取成功会 exit 0，不能当作再次验收。
 
 ## 4. 需要时再安排定时接班
 
+Linux 生成的 crontab 行直接运行 `python -m prax`，不会继承 npm 启动器设置的模块路径。请先按[源码安装步骤](../getting-started.md)将 Prax 安装到 Python 虚拟环境，再用其中的 `prax` 生成调度配置。
+
 只有明确需要 Prax 系统调度时才执行：
 
 ```bash
