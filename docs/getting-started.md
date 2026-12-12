@@ -25,7 +25,7 @@ python3 -m venv .venv
 
 源码目录里的 `.venv` 用于直接使用或开发 Prax；业务仓库里的 `.prax/venv` 则用于该项目的集成。它们是两个独立环境。下文的 `/absolute/path/to/prax-agent` 和 `/path/to/your-project` 都需要替换成你电脑上的实际路径。
 
-已发布的软件包可能落后于 `main`。Python 包和 npm 启动程序分别维护版本，后者也不会替你安装全部 Python 依赖。因此，体验本页介绍的最新功能时，建议从源码安装，而不是默认使用 `npm install -g`。
+也可按[中文介绍中的 npm 安装步骤](../README.zh-CN.md#通过-npm-安装)安装指定版本。npm 启动器使用当前 Python 环境，需单独安装包中 `requirements.txt` 列出的依赖。体验 `main` 上尚未发布的功能时，请从源码安装。
 
 ## 2. 选择你的使用方式
 

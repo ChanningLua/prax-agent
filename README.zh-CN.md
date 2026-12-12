@@ -65,6 +65,21 @@ python3 -m venv .venv
 
 最后两条命令只查看版本和帮助，不调用模型、执行测试或启动定时任务。能正常显示这些信息，说明命令可用，但还需要检查项目的实际执行条件。
 
+### 通过 npm 安装
+
+npm 包含 Prax 源码与启动器。请先准备 Node.js 和 Python 3.10+，再在空目录中执行以下命令。每次使用时请激活这个 Python 环境。
+
+```bash
+npm install -g praxagent@1.0.0
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r "$(npm root -g)/praxagent/requirements.txt"
+prax --version
+prax shift --help
+```
+
+Linux 系统 cron 会直接调用 Python，使用它时请按上面的源码方式安装。旧版 Shift 定时任务需迁移到 `--task`。详见 [7×24 架构演进](docs/7x24-harness-architecture-evolution.md)和 [Shift 调度约定](docs/prax-shift-spec.md)。
+
 ### 选择使用方式
 
 - **直接使用 Prax Agent**：配置模型接口地址和凭证，再使用 `prax prompt` 或 `prax repl`。见[使用入门](docs/getting-started.md#native-runtime)。

@@ -1,12 +1,9 @@
 {
   "name": "praxagent",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "description": "Open-source coding agent runtime — test-verify-fix loops, persistent memory, multi-model orchestration",
   "bin": {
     "prax": "bin/prax.js"
-  },
-  "scripts": {
-    "postinstall": "node -e \"try{require('child_process').execFileSync('python3',['--version'],{stdio:'ignore'})}catch{console.log('\\nNote: Python 3.10+ is required at runtime. Install from https://www.python.org/downloads/\\n')}\""
   },
   "keywords": [
     "agent",
@@ -31,15 +28,29 @@
     "node": ">=14"
   },
   "files": [
-    "bin/",
-    "src/",
+    "bin/prax.js",
+    "src/prax/",
+    "requirements.txt",
+    "pyproject.toml",
+    "docs/7x24-harness-architecture-evolution.md",
+    "docs/CORE-PRINCIPLES.md",
+    "docs/BENCHMARKS.md",
+    "docs/assets/benchmark-frameworks.svg",
+    "docs/assets/benchmark-prax-improvement.svg",
+    "docs/history/prax-shift-v2.md",
+    "CONTRIBUTING.md",
     "docs/getting-started.md",
+    "docs/codex-project-install.md",
+    "docs/prax-shift-spec.md",
+    "docs/repository-harness.md",
+    "docs/verification-tasks.md",
     "docs/recipes/",
     "docs/tutorials/",
     "README.md",
     "README.zh-CN.md",
     "LICENSE",
     "!**/__pycache__",
-    "!**/*.pyc"
+    "!**/*.pyc",
+    "!**/.DS_Store"
   ]
 }
